@@ -2,6 +2,7 @@
   "name": "@dsh-external/dsh-tool-github",
   "description": "GitHub REST API tools for DeepSeek Harness: repositories, search, issues, pull requests, comments, account binding, and workspace integration, with a browser-side GitHub panel in the web GUI",
   "version": "0.1.0",
+  "private": true,
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -9,22 +10,11 @@
     "./client": "./lib/client.js",
     "./package.json": "./package.json"
   },
-  "publishConfig": {
-    "access": "public"
-  },
-  "files": [
-    "lib/index.js",
-    "lib/client.js",
-    "cordis.patch.yml",
-    "README.md",
-    "LICENSE"
-  ],
   "scripts": {
     "test": "node test/self-test.mjs && node test/host-smoke.mjs && node test/command-contract.mjs && node test/schema-audit.mjs && node test/client-integration.mjs",
     "test:client": "node test/client-integration.mjs",
     "test:host": "node test/host-smoke.mjs && node test/command-contract.mjs && node test/schema-audit.mjs",
-    "check": "node --check lib/index.js && node --check lib/client.js",
-    "prepublishOnly": "npm run check && npm test"
+    "check": "node --check lib/index.js && node --check lib/client.js"
   },
   "dsh": {
     "bundle": {

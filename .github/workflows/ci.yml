@@ -36,17 +36,3 @@ jobs:
 
       - name: Run full test suite
         run: npm test
-
-  # Static sanity: confirm the package is publishable (files list resolves).
-  package:
-    name: Package sanity
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install dependencies
-        run: npm install
-      - name: Pack check (dry run)
-        run: npm pack --dry-run

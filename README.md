@@ -106,6 +106,31 @@ Example profile patch (`~/.dsh/cordis.patch.yml` or `profiles/<name>/cordis.patc
 
 `github_workspace_add` clones `<owner>/<repo>` into `<workspaceRoot>/<owner>/<repo>`, then calls `ctx.workspaceRegistry.create(path, title)` — the same registry the workspace picker renders. The repository immediately becomes a selectable workspace: sessions opened there use the repo as their working directory, with the agent's file tools operating inside the clone.
 
+## Development
+
+```bash
+npm install          # install dev/test dependencies
+npm run check        # syntax-check both bundles
+npm test             # full test suite (host + client + schema + contract)
+npm run test:host    # host tests only (commands, schema, contracts)
+npm run test:client  # client DOM integration test
+```
+
+CI (`.github/workflows/ci.yml`) runs on push/PR: syntax check + full test suite on Node 20 & 22, plus an `npm pack --dry-run` package sanity job.
+
+## Publishing
+
+```bash
+# Manual publish (requires npm credentials for @dsh-external scope)
+npm publish --access public
+
+# Or: tag a release to trigger .github/workflows/publish.yml
+git tag v0.1.0 && git push origin v0.1.0
+# The workflow requires an NPM_TOKEN secret in the repository settings.
+```
+
+`prepublishOnly` runs `npm run check && npm test` before every publish. The package publishes with `publishConfig.access: public` and provenance when triggered by the workflow.
+
 ## License
 
 MIT

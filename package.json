@@ -2,13 +2,29 @@
   "name": "@dsh-external/dsh-tool-github",
   "description": "GitHub REST API tools for DeepSeek Harness: repositories, search, issues, pull requests, comments, account binding, and workspace integration, with a browser-side GitHub panel in the web GUI",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/self-test.mjs && node test/host-smoke.mjs && node test/command-contract.mjs && node test/schema-audit.mjs && node test/client-integration.mjs",
+    "test:client": "node test/client-integration.mjs",
+    "test:host": "node test/host-smoke.mjs && node test/command-contract.mjs && node test/schema-audit.mjs",
+    "check": "node --check lib/index.js && node --check lib/client.js",
+    "prepublishOnly": "npm run check && npm test"
   },
   "dsh": {
     "bundle": {
@@ -29,12 +45,13 @@
   "dependencies": {
     "@deepseek-ai/schemastery": "^3.18.1"
   },
-  "files": [
-    "lib/index.js",
-    "lib/client.js",
-    "cordis.patch.yml",
-    "README.md",
-    "LICENSE"
-  ],
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-credentials": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT"
 }
